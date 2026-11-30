@@ -15,9 +15,12 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - name: Environment
+      - name: Select newest Xcode
         run: |
-          sw_vers
+          set -e
+          echo "installed:"; ls -d /Applications/Xcode*.app || true
+          BEST=$(ls -d /Applications/Xcode*.app | sort -V | tail -1)
+          if [ -n "$BEST" ]; then sudo xcode-select -s "$BEST"; fi
           xcodebuild -version
           xcrun --sdk iphoneos --show-sdk-version
 
